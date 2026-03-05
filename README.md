@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # 🏠 Airbnb DBT Snowflake AWS Project
 
 ## Overview
