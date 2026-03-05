@@ -27,7 +27,7 @@ Gold Layer (Analytics Models)
 
 - Snowflake (Cloud Data Warehouse)
 - dbt (Data Transformation)
-- AWS S3 (Storage)
+- AWS S3
 - Python
 - Git / GitHub
 
@@ -36,14 +36,12 @@ Gold Layer (Analytics Models)
 ## Data Layers
 
 ### Bronze
-Raw data ingested from staging tables.
+Raw data ingestion with minimal transformations.
 
 Tables:
 - bronze_bookings
 - bronze_hosts
 - bronze_listings
-
----
 
 ### Silver
 Cleaned and standardized data.
@@ -53,106 +51,36 @@ Tables:
 - silver_hosts
 - silver_listings
 
-Transformations include:
-- data validation
-- schema normalization
-- enrichment logic
-
----
-
 ### Gold
-Business-ready analytics models.
+Analytics-ready models.
 
 Tables:
-- fact
-- obt (One Big Table joining bookings, listings, and hosts)
+- fact_table
+- onebigtable (One Big Table combining bookings, listings, and hosts)
 
 ---
 
-## Project Structure
+## Run the Project
 
-Airbnb-DBT-Snowflake-AWS
-│
-├── models
-│   ├── bronze
-│   ├── silver
-│   └── gold
-│
-├── macros
-├── snapshots
-├── seeds
-├── tests
-│
-├── dbt_project.yml
-└── README.md
-
----
-
-## Setup
-
-### Create virtual environment
-
-python -m venv .venv
-
-Activate environment
-
-Windows
-.venv\Scripts\activate
-
-Linux/Mac
-source .venv/bin/activate
-
----
-
-### Install dbt
-
+Install dependencies
 pip install dbt-core dbt-snowflake
 
----
 
-### Configure Snowflake connection
-
-Create:
-
-~/.dbt/profiles.yml
-
-Example:
-
-ilyas_project:
-  outputs:
-    dev:
-      type: snowflake
-      account: <account>
-      user: <user>
-      password: <password>
-      role: ACCOUNTADMIN
-      database: AIRBNB
-      warehouse: COMPUTE_WH
-      schema: dbt_schema
-      threads: 4
-  target: dev
-
----
-
-## Run dbt pipeline
-
-Run all models
-
+Run dbt models
 dbt run
 
-Run specific layers
 
+Run specific layers
 dbt run --select bronze.*
 dbt run --select silver.*
 dbt run --select gold.*
+
 
 ---
 
 ## Author
 
-Ilyas Ziat
+**Ilyas Ziat**
 
 Data Engineering Portfolio Project  
-Snowflake | dbt | AWS | Python
-
-EOF
+Snowflake · dbt · AWS · Python
