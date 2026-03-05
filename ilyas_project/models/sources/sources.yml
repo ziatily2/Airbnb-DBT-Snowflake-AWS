@@ -1,0 +1,9 @@
+sources:
+  - name: ingesting
+    database: DATAAIRBNB  
+    schema: INGESTING  
+    tables:
+      - name: hosts
+      - name: listings
+      - name: bookings
+

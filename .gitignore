@@ -1,0 +1,17 @@
+﻿# dbt
+target/
+dbt_packages/
+logs/
+
+# Python / env
+.venv/
+.env
+__pycache__/
+*.pyc
+
+# dbt secrets (DO NOT PUSH)
+ilyas_project/profiles.yml
+ilyas_project/.user.yml
+
+# editor
+.vscode/
